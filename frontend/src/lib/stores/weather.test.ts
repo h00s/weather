@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Forecast } from "$lib/types/forecast";
+import type { Forecast } from "#lib/types/forecast.ts";
 
 const services = vi.hoisted(() => ({ forecast: vi.fn(), airQuality: vi.fn(), warnings: vi.fn() }));
-vi.mock("$lib/services/forecast", () => ({ fetchForecast: services.forecast }));
-vi.mock("$lib/services/airquality", () => ({ fetchAirQuality: services.airQuality }));
-vi.mock("$lib/services/warnings", () => ({ fetchWarnings: services.warnings }));
+vi.mock("#lib/services/forecast.ts", () => ({ fetchForecast: services.forecast }));
+vi.mock("#lib/services/airquality.ts", () => ({ fetchAirQuality: services.airQuality }));
+vi.mock("#lib/services/warnings.ts", () => ({ fetchWarnings: services.warnings }));
 
 const daruvar = { latitude: 45.59, longitude: 17.23 };
 const forecast = (fetchedAt: string) =>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DailyForecast, Forecast, HourlyForecast } from "$lib/types/forecast";
+import type { DailyForecast, Forecast, HourlyForecast } from "#lib/types/forecast.ts";
 import {
   CACHE_MAX_AGE_MS,
   CACHE_VERSION,

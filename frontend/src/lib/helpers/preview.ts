@@ -1,3 +1,4 @@
+import type { ReadonlyURLSearchParams } from "$app/state";
 import { minutesOfDay } from "./format";
 
 /** Design preview: `?at=19:40&code=61&cloud=90` shows the page at another time of day and in other
@@ -11,7 +12,7 @@ export interface Preview {
   cloud?: number;
 }
 
-export function parsePreview(params: URLSearchParams): Preview {
+export function parsePreview(params: ReadonlyURLSearchParams): Preview {
   const preview: Preview = {};
   const at = /^(\d{1,2}):(\d{2})$/.exec(params.get("at") ?? "");
   if (at && Number(at[1]) < 24 && Number(at[2]) < 60) preview.at = Number(at[1]) * 60 + Number(at[2]);

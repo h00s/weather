@@ -1,7 +1,7 @@
 <script lang="ts">
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import { warningKey, warningWhen } from "$lib/helpers/alerts";
-  import type { Warning } from "$lib/types/warning";
+  import { warningKey, warningWhen } from "#lib/helpers/alerts.ts";
+  import type { Warning } from "#lib/types/warning.ts";
 
   type Props = { warnings: Warning[]; now: Date; timeZone: string };
   let { warnings, now, timeZone }: Props = $props();

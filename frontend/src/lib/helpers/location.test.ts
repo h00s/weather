@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cities } from "$lib/data/cities";
-import type { SavedLocation } from "$lib/types/location";
+import { cities } from "#lib/data/cities.ts";
+import type { SavedLocation } from "#lib/types/location.ts";
 import { addRecent, isSavedLocation, locationLabel, MAX_RECENT, positionErrorMessage } from "./location";
 
 const place = (name: string, latitude: number, longitude: number): SavedLocation => ({

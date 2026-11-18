@@ -1,4 +1,4 @@
-import type { SavedLocation } from "$lib/types/location";
+import type { SavedLocation } from "#lib/types/location.ts";
 
 const city = (name: string, county: string, latitude: number, longitude: number): SavedLocation => ({
   kind: "place",

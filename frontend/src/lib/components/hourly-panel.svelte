@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { formatDegrees, formatHour, formatPercent } from "$lib/helpers/format";
-  import { weatherInfo } from "$lib/helpers/weather";
-  import type { DailyForecast, HourlyForecast } from "$lib/types/forecast";
+  import { formatDegrees, formatHour, formatPercent } from "#lib/helpers/format.ts";
+  import { weatherInfo } from "#lib/helpers/weather.ts";
+  import type { DailyForecast, HourlyForecast } from "#lib/types/forecast.ts";
   import HourlyChart, { type SunEvent } from "./hourly-chart.svelte";
   import ScrollStrip from "./scroll-strip.svelte";
 

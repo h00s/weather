@@ -1,15 +1,15 @@
 import { untrack } from "svelte";
-import { isAbortError } from "$lib/api/client";
-import { CACHE_VERSION, isCachedForecast, usableCache, type CachedForecast } from "$lib/helpers/forecast";
-import { cellKey } from "$lib/helpers/geo";
-import { load, save } from "$lib/helpers/storage";
-import { fetchAirQuality } from "$lib/services/airquality";
-import { fetchForecast } from "$lib/services/forecast";
-import { fetchWarnings } from "$lib/services/warnings";
-import type { AirQuality } from "$lib/types/airquality";
-import type { Forecast } from "$lib/types/forecast";
-import type { Coordinates } from "$lib/types/location";
-import type { Warning } from "$lib/types/warning";
+import { isAbortError } from "#lib/api/client.ts";
+import { CACHE_VERSION, isCachedForecast, usableCache, type CachedForecast } from "#lib/helpers/forecast.ts";
+import { cellKey } from "#lib/helpers/geo.ts";
+import { load, save } from "#lib/helpers/storage.ts";
+import { fetchAirQuality } from "#lib/services/airquality.ts";
+import { fetchForecast } from "#lib/services/forecast.ts";
+import { fetchWarnings } from "#lib/services/warnings.ts";
+import type { AirQuality } from "#lib/types/airquality.ts";
+import type { Forecast } from "#lib/types/forecast.ts";
+import type { Coordinates } from "#lib/types/location.ts";
+import type { Warning } from "#lib/types/warning.ts";
 
 const CACHE_KEY = "vrijeme.forecast";
 /** The backend caches the forecast for 10 minutes; asking every 15 keeps an open page current. */

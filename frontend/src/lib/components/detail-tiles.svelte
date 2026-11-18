@@ -8,10 +8,10 @@
     formatPercent,
     formatPressure,
     formatSpeed,
-  } from "$lib/helpers/format";
-  import { uvBand } from "$lib/helpers/uv";
-  import { compassName, windArrowDegrees, windStrength } from "$lib/helpers/wind";
-  import type { DailyForecast, Forecast } from "$lib/types/forecast";
+  } from "#lib/helpers/format.ts";
+  import { uvBand } from "#lib/helpers/uv.ts";
+  import { compassName, windArrowDegrees, windStrength } from "#lib/helpers/wind.ts";
+  import type { DailyForecast, Forecast } from "#lib/types/forecast.ts";
   import DetailTile from "./detail-tile.svelte";
 
   type Props = { forecast: Forecast; today: DailyForecast | undefined };

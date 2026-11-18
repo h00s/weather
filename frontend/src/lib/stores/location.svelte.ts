@@ -1,10 +1,10 @@
 import { untrack } from "svelte";
-import { ApiError } from "$lib/api/client";
-import { cellKey, roundCoordinates } from "$lib/helpers/geo";
-import { addRecent, isRecentList, isSavedLocation, positionErrorMessage } from "$lib/helpers/location";
-import { load, save } from "$lib/helpers/storage";
-import { nearestPlace } from "$lib/services/places";
-import type { SavedLocation } from "$lib/types/location";
+import { ApiError } from "#lib/api/client.ts";
+import { cellKey, roundCoordinates } from "#lib/helpers/geo.ts";
+import { addRecent, isRecentList, isSavedLocation, positionErrorMessage } from "#lib/helpers/location.ts";
+import { load, save } from "#lib/helpers/storage.ts";
+import { nearestPlace } from "#lib/services/places.ts";
+import type { SavedLocation } from "#lib/types/location.ts";
 
 const CURRENT_KEY = "vrijeme.location";
 const RECENT_KEY = "vrijeme.recent";

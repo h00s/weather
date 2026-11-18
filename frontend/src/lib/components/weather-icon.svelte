@@ -61,7 +61,7 @@
 
 <script lang="ts">
   import { prefersReducedMotion } from "svelte/motion";
-  import { stillSvgUrl } from "$lib/helpers/svg";
+  import { stillSvgUrl } from "#lib/helpers/svg.ts";
 
   type Props = { name: string; size?: number; class?: string };
   let { name, size = 64, class: className }: Props = $props();

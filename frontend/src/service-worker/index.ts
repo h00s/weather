@@ -1,14 +1,13 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
-import { build, files, version } from "$service-worker";
+import { version } from "$app/env";
+import { assets, immutable } from "$app/manifest";
+import { self as sw } from "$app/service-worker";
 
 // Precaches the app shell so the installed app opens offline; the last forecast comes from the
 // device's storage (stores/weather.svelte.ts). The API is never cached here.
-const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `vrijeme-${version}`;
-const ASSETS = new Set([...build, ...files]);
+// The manifest's paths are relative to the base path, where this worker is served; resolve them
+// against it so they match url.pathname in the fetch handler.
+const ASSETS = new Set([...immutable, ...assets].map(({ path }) => new URL(path, sw.location.href).pathname));
 const SHELL = "/";
 
 sw.addEventListener("install", (event) => {

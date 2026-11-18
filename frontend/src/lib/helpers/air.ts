@@ -1,4 +1,4 @@
-import type { AirQuality, AQILevel, PollenLevel, PollenType } from "$lib/types/airquality";
+import type { AirQuality, AQILevel, PollenLevel, PollenType } from "#lib/types/airquality.ts";
 
 /** The European Air Quality Index bands, as the EEA names them in Croatian. */
 export const aqiLabels: Record<AQILevel, string> = {

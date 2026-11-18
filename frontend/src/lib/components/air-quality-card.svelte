@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { activePollen, aqiLabels, pollenLevelLabels, pollenNames } from "$lib/helpers/air";
-  import type { AirQuality } from "$lib/types/airquality";
+  import { activePollen, aqiLabels, pollenLevelLabels, pollenNames } from "#lib/helpers/air.ts";
+  import type { AirQuality } from "#lib/types/airquality.ts";
 
   type Props = { airQuality: AirQuality };
   let { airQuality }: Props = $props();

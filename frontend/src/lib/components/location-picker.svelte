@@ -3,12 +3,12 @@
   import LoaderCircle from "@lucide/svelte/icons/loader-circle";
   import LocateFixed from "@lucide/svelte/icons/locate-fixed";
   import Search from "@lucide/svelte/icons/search";
-  import { isAbortError } from "$lib/api/client";
-  import { cities } from "$lib/data/cities";
-  import { searchPlaces } from "$lib/services/places";
-  import { locationStore } from "$lib/stores/location.svelte";
-  import type { SavedLocation } from "$lib/types/location";
-  import type { Place } from "$lib/types/place";
+  import { isAbortError } from "#lib/api/client.ts";
+  import { cities } from "#lib/data/cities.ts";
+  import { searchPlaces } from "#lib/services/places.ts";
+  import { locationStore } from "#lib/stores/location.svelte.ts";
+  import type { SavedLocation } from "#lib/types/location.ts";
+  import type { Place } from "#lib/types/place.ts";
 
   type Props = { onchosen?: () => void };
   let { onchosen }: Props = $props();

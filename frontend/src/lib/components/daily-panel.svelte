@@ -1,9 +1,9 @@
 <script lang="ts">
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
-  import { hoursOfDay, weekRange } from "$lib/helpers/forecast";
-  import { dayLabel, formatDegrees, formatPercent, formatShortDate } from "$lib/helpers/format";
-  import { weatherInfo } from "$lib/helpers/weather";
-  import type { Forecast } from "$lib/types/forecast";
+  import { hoursOfDay, weekRange } from "#lib/helpers/forecast.ts";
+  import { dayLabel, formatDegrees, formatPercent, formatShortDate } from "#lib/helpers/format.ts";
+  import { weatherInfo } from "#lib/helpers/weather.ts";
+  import type { Forecast } from "#lib/types/forecast.ts";
   import DayDetails from "./day-details.svelte";
   import WeatherIcon from "./weather-icon.svelte";
 

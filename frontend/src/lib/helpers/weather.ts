@@ -1,4 +1,4 @@
-import type { HourlyForecast } from "$lib/types/forecast";
+import type { HourlyForecast } from "#lib/types/forecast.ts";
 import { formatHour } from "./format";
 
 export type Precipitation = "none" | "drizzle" | "rain" | "snow" | "storm";

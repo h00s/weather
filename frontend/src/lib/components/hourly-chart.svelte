@@ -6,10 +6,10 @@
 </script>
 
 <script lang="ts">
-  import { formatClock, formatDegrees, formatHour } from "$lib/helpers/format";
-  import { areaPath, extent, linePath, scale } from "$lib/helpers/sparkline";
-  import { weatherInfo } from "$lib/helpers/weather";
-  import type { HourlyForecast } from "$lib/types/forecast";
+  import { formatClock, formatDegrees, formatHour } from "#lib/helpers/format.ts";
+  import { areaPath, extent, linePath, scale } from "#lib/helpers/sparkline.ts";
+  import { weatherInfo } from "#lib/helpers/weather.ts";
+  import type { HourlyForecast } from "#lib/types/forecast.ts";
   import WeatherIcon from "./weather-icon.svelte";
 
   type Props = { hours: HourlyForecast[]; timeZone: string; sunEvents?: SunEvent[] };

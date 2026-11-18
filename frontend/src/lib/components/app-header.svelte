@@ -2,9 +2,9 @@
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import Navigation from "@lucide/svelte/icons/navigation";
   import RotateCw from "@lucide/svelte/icons/rotate-cw";
-  import { formatAgo } from "$lib/helpers/format";
-  import { locationLabel } from "$lib/helpers/location";
-  import type { SavedLocation } from "$lib/types/location";
+  import { formatAgo } from "#lib/helpers/format.ts";
+  import { locationLabel } from "#lib/helpers/location.ts";
+  import type { SavedLocation } from "#lib/types/location.ts";
 
   type Props = {
     location: SavedLocation;

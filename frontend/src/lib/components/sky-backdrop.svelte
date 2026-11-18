@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { oklchCss, type Sky } from "$lib/helpers/sky";
-  import type { Precipitation } from "$lib/helpers/weather";
+  import { oklchCss, type Sky } from "#lib/helpers/sky.ts";
+  import type { Precipitation } from "#lib/helpers/weather.ts";
   import PrecipitationLayer from "./precipitation-layer.svelte";
 
   type Props = {

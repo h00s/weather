@@ -1,4 +1,4 @@
-import type { Warning } from "$lib/types/warning";
+import type { Warning } from "#lib/types/warning.ts";
 import { dayLabel, formatHour, isoDateOf } from "./format";
 
 /** Rounded to the nearest hour, with the day when it isn't today: ["sutra", "6 h"]. */

@@ -1,4 +1,4 @@
-import type { SavedLocation } from "$lib/types/location";
+import type { SavedLocation } from "#lib/types/location.ts";
 import { cellKey } from "./geo";
 
 export const MAX_RECENT = 5;

@@ -1,4 +1,4 @@
-import type { DailyForecast, Forecast, HourlyForecast } from "$lib/types/forecast";
+import type { DailyForecast, Forecast, HourlyForecast } from "#lib/types/forecast.ts";
 import { isoDateOf } from "./format";
 
 /** Bumped whenever Forecast changes shape, so an older cached copy is ignored. */

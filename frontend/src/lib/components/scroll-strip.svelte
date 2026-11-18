@@ -3,7 +3,7 @@
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
   import type { Snippet } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
-  import { fadeMask, scrollEdges, scrollStep, type ScrollEdges } from "$lib/helpers/scroll";
+  import { fadeMask, scrollEdges, scrollStep, type ScrollEdges } from "#lib/helpers/scroll.ts";
 
   type Props = {
     /** Names the strip for screen readers and keyboard users, who scroll it with the arrow keys. */

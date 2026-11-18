@@ -1,4 +1,4 @@
-import type { Coordinates } from "$lib/types/location";
+import type { Coordinates } from "#lib/types/location.ts";
 
 const round2 = (v: number) => Math.round(v * 100) / 100 || 0; // || 0: never -0
 

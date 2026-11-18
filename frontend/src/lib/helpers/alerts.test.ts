@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Warning } from "$lib/types/warning";
+import type { Warning } from "#lib/types/warning.ts";
 import { warningKey, warningWhen } from "./alerts";
 
 describe("warningWhen", () => {

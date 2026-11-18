@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Precipitation } from "$lib/helpers/weather";
+  import type { Precipitation } from "#lib/helpers/weather.ts";
 
   type Props = { kind: Exclude<Precipitation, "none"> };
   let { kind }: Props = $props();
