@@ -71,7 +71,7 @@ var warningLevels = map[int]string{2: "yellow", 3: "orange", 4: "red"}
 func ActiveWarnings(alerts []MeteoalarmAlert, areas []string, now time.Time) []WarningResponse {
 	replaced := map[string]bool{}
 	for _, a := range alerts {
-		for _, ref := range strings.Fields(a.References) {
+		for ref := range strings.FieldsSeq(a.References) {
 			if parts := strings.Split(ref, ","); len(parts) == 3 {
 				replaced[parts[1]] = true
 			}
