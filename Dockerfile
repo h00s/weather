@@ -1,19 +1,20 @@
-FROM golang:alpine AS backend
+FROM golang:1.27-alpine AS backend
 WORKDIR /app
 ENV CGO_ENABLED=0
 COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 COPY backend ./
-RUN GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o /out/weather
+RUN GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o /out/weather
 
-FROM oven/bun:latest AS frontend
+FROM oven/bun:1 AS frontend
 WORKDIR /app
 COPY frontend/package.json frontend/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY frontend ./
 RUN bun run build
 
-FROM gcr.io/distroless/static-debian13:latest
+# nonroot (uid 65532): the app only reads its own files and listens above 1024.
+FROM gcr.io/distroless/static-debian13:nonroot
 WORKDIR /app
 COPY --from=backend /out/weather ./
 COPY --from=frontend /app/build ./public
