@@ -23,6 +23,10 @@ function createLocationStore() {
   let recent = $state<SavedLocation[]>(load(RECENT_KEY, isRecentList) ?? []);
   let locating = $state(false);
   let error = $state<string | null>(null);
+  // Bumped by choose() and by each locate(). A position request that started before either drops
+  // its result: a slow GPS fix landing after the reader picked a place would take them back to
+  // where the device is, and an older fix overtaken by a newer one would put the old spot back.
+  let epoch = 0;
 
   function set(location: SavedLocation) {
     current = location;
@@ -30,16 +34,20 @@ function createLocationStore() {
   }
 
   /** Asks the device where it is, names the spot after the nearest Croatian settlement, and shows
-   *  weather there. Resolves false, with error set, when there is no position to be had. */
+   *  weather there. Resolves false, with error set, when there is no position to be had, and false
+   *  without one when a pick or a newer request overtook it. */
   async function locate(): Promise<boolean> {
     if (!("geolocation" in navigator)) {
       error = positionErrorMessage(0);
       return false;
     }
+    const started = ++epoch;
+    const superseded = () => started !== epoch;
     locating = true;
     error = null;
     try {
       const { coords } = await currentPosition();
+      if (superseded()) return false;
       const at = roundCoordinates({ latitude: coords.latitude, longitude: coords.longitude });
       const previous = untrack(() => current);
       let name: string | null = null;
@@ -57,13 +65,15 @@ function createLocationStore() {
           county = previous.county;
         }
       }
+      if (superseded()) return false;
       set({ kind: "gps", name, county, ...at });
       return true;
     } catch (e) {
-      error = positionErrorMessage(e instanceof GeolocationPositionError ? e.code : 0);
+      if (!superseded()) error = positionErrorMessage(e instanceof GeolocationPositionError ? e.code : 0);
       return false;
     } finally {
-      locating = false;
+      // Whatever superseded this request owns the flag now.
+      if (!superseded()) locating = false;
     }
   }
 
@@ -88,6 +98,8 @@ function createLocationStore() {
     /** Shows weather for a picked place and remembers it among the recents. */
     choose(place: SavedLocation) {
       const location = { ...place, ...roundCoordinates(place) };
+      epoch++; // a position request still in flight loses to the pick
+      locating = false;
       error = null;
       set(location);
       recent = addRecent(untrack(() => recent), location);
@@ -100,9 +112,11 @@ function createLocationStore() {
      *  already granted: a returning reader never meets a cold permission dialog. */
     async relocateIfGranted(): Promise<void> {
       if (untrack(() => current)?.kind !== "gps") return;
+      const asked = epoch;
       try {
         const status = await navigator.permissions?.query({ name: "geolocation" });
-        if (status?.state === "granted") await locate();
+        // A place picked while the browser answered wins.
+        if (status?.state === "granted" && asked === epoch) await locate();
       } catch {
         // No Permissions API: stay on the saved position until the reader refreshes.
       }
