@@ -2,20 +2,19 @@ package services
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"strings"
 	"time"
 
 	"github.com/go-raptor/raptor/v4"
-	"github.com/h00s/weather/app/models"
+	"github.com/h00s/weather/internal/cache"
+	"github.com/h00s/weather/internal/meteoalarm"
 )
 
 const (
-	meteoalarmURL  = "https://feeds.meteoalarm.org"
 	meteoalarmFeed = "croatia" // DHMZ's warnings
 	warningsTTL    = 15 * time.Minute
+	// warningLookahead is how far ahead an upcoming warning is already shown:
+	// today and tomorrow.
+	warningLookahead = 48 * time.Hour
 )
 
 // WarningsService reads DHMZ's weather warnings from Meteoalarm's Croatian
@@ -24,54 +23,32 @@ const (
 type WarningsService struct {
 	raptor.Service
 
-	client  *http.Client
-	baseURL string
-	cache   *staleCache[[]models.MeteoalarmAlert]
+	feed  *meteoalarm.Client
+	cache *cache.Stale[[]meteoalarm.Alert]
 }
 
 func (s *WarningsService) Setup() error {
-	s.client = &http.Client{Timeout: 10 * time.Second}
-	s.baseURL = strings.TrimSuffix(s.Config.AppString("meteoalarm_url", meteoalarmURL), "/")
-	s.cache = newStaleCache[[]models.MeteoalarmAlert](warningsTTL)
+	s.feed = meteoalarm.New(s.Config.AppString("meteoalarm_url", meteoalarm.DefaultURL))
+	s.cache = cache.NewStale[[]meteoalarm.Alert](warningsTTL)
 	return nil
 }
 
-// Alerts returns every alert in the feed. When Meteoalarm fails it returns the
-// last alerts it has; it errors only when it has none.
-func (s *WarningsService) Alerts(ctx context.Context) ([]models.MeteoalarmAlert, error) {
+// Active returns the warnings for any of areas (see places.County) in force now
+// or starting within warningLookahead, most severe first. When Meteoalarm fails
+// it works from the last alerts it has; it errors only when it has none.
+func (s *WarningsService) Active(ctx context.Context, areas []string) ([]meteoalarm.Warning, error) {
 	alerts, _, err := s.cache.Get(ctx, s.fetch)
-	return alerts, err
+	if err != nil {
+		return nil, err
+	}
+	now := time.Now()
+	return meteoalarm.Active(alerts, areas, now, now.Add(warningLookahead)), nil
 }
 
-func (s *WarningsService) fetch(ctx context.Context) ([]models.MeteoalarmAlert, error) {
-	alerts, err := s.request(ctx)
+func (s *WarningsService) fetch(ctx context.Context) ([]meteoalarm.Alert, error) {
+	alerts, err := s.feed.Alerts(ctx, meteoalarmFeed)
 	if err != nil {
 		s.Log.Warn("Meteoalarm request failed", "error", err)
 	}
 	return alerts, err
-}
-
-func (s *WarningsService) request(ctx context.Context) ([]models.MeteoalarmAlert, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.baseURL+"/api/v1/warnings/feeds-"+meteoalarmFeed, nil)
-	if err != nil {
-		return nil, err
-	}
-	resp, err := s.client.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("meteoalarm: unexpected status %d", resp.StatusCode)
-	}
-
-	var feed models.MeteoalarmFeed
-	if err := json.NewDecoder(resp.Body).Decode(&feed); err != nil {
-		return nil, fmt.Errorf("meteoalarm: %w", err)
-	}
-	alerts := make([]models.MeteoalarmAlert, len(feed.Warnings))
-	for i, w := range feed.Warnings {
-		alerts[i] = w.Alert
-	}
-	return alerts, nil
 }

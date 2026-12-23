@@ -1,4 +1,4 @@
-package services
+package cache
 
 import (
 	"context"
@@ -14,9 +14,9 @@ type fakeClock struct{ now time.Time }
 func (c *fakeClock) Now() time.Time          { return c.now }
 func (c *fakeClock) Advance(d time.Duration) { c.now = c.now.Add(d) }
 
-func newTestCache(ttl time.Duration) (*staleCache[int], *fakeClock) {
+func newTestCache(ttl time.Duration) (*Stale[int], *fakeClock) {
 	clock := &fakeClock{now: time.Date(2026, 9, 29, 12, 0, 0, 0, time.UTC)}
-	return &staleCache[int]{ttl: ttl, now: clock.Now}, clock
+	return &Stale[int]{ttl: ttl, now: clock.Now}, clock
 }
 
 func counter(values ...int) (func(context.Context) (int, error), *int) {
@@ -88,9 +88,9 @@ func TestStaleCacheReturnsErrorWhenNothingIsCached(t *testing.T) {
 	}
 }
 
-func newTestKeyedCache(ttl time.Duration, max int) (*keyedCache[string, int], *fakeClock) {
+func newTestKeyedCache(ttl time.Duration, max int) (*Keyed[string, int], *fakeClock) {
 	clock := &fakeClock{now: time.Date(2026, 10, 4, 12, 0, 0, 0, time.UTC)}
-	c := newKeyedCache[string, int](ttl, max)
+	c := NewKeyed[string, int](ttl, max)
 	c.now = clock.Now
 	return c, clock
 }
@@ -193,7 +193,7 @@ func TestStaleCacheServesTheStaleValueDuringTheBackOff(t *testing.T) {
 // Five callers arriving while a slow upstream is failing share that one attempt;
 // they used to queue up and retry it one after another.
 func TestStaleCacheConcurrentCallersShareAFailingAttempt(t *testing.T) {
-	c := newStaleCache[int](time.Minute)
+	c := NewStale[int](time.Minute)
 	var calls atomic.Int32
 	slowFailure := func(context.Context) (int, error) {
 		calls.Add(1)

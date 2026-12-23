@@ -7,6 +7,8 @@ import (
 	"github.com/go-raptor/raptor/v4"
 	"github.com/h00s/goopenmeteo"
 	"github.com/h00s/weather/app/models"
+	"github.com/h00s/weather/internal/cache"
+	"github.com/h00s/weather/internal/geo"
 )
 
 const (
@@ -25,20 +27,20 @@ type ForecastService struct {
 	Upstream *UpstreamService
 
 	client *goopenmeteo.OpenMeteo
-	cache  *keyedCache[string, *goopenmeteo.Forecast]
+	cache  *cache.Keyed[string, *goopenmeteo.Forecast]
 }
 
 func (s *ForecastService) Setup() error {
 	s.client = goopenmeteo.NewOpenMeteo()
 	s.client.BaseURL = s.Config.AppString("openmeteo_url", goopenmeteo.BaseURL)
-	s.cache = newKeyedCache[string, *goopenmeteo.Forecast](forecastTTL, maxCachedLocations)
+	s.cache = cache.NewKeyed[string, *goopenmeteo.Forecast](forecastTTL, maxCachedLocations)
 	return nil
 }
 
 // Forecast returns the forecast for at's cell and when it was fetched. When
 // Open-Meteo fails it returns the last forecast it has for the cell; it errors
 // only when it has none.
-func (s *ForecastService) Forecast(ctx context.Context, at models.Coordinates) (*goopenmeteo.Forecast, time.Time, error) {
+func (s *ForecastService) Forecast(ctx context.Context, at geo.Coordinates) (*goopenmeteo.Forecast, time.Time, error) {
 	at = at.Rounded()
 	return s.cache.Get(ctx, at.Key(), func(ctx context.Context) (*goopenmeteo.Forecast, error) {
 		if err := s.Upstream.Take(); err != nil {

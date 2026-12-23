@@ -1,4 +1,6 @@
-package models
+// Package geo is points on Earth: parsing them, snapping them to a ~1 km cell,
+// and measuring the distance between them.
+package geo
 
 import (
 	"fmt"
@@ -12,9 +14,9 @@ type Coordinates struct {
 	Longitude float64
 }
 
-// ParseCoordinates reads lat and lon as sent in a query string. Both must be
-// finite numbers in range; the error names the one that isn't.
-func ParseCoordinates(lat, lon string) (Coordinates, error) {
+// Parse reads lat and lon as sent in a query string. Both must be finite
+// numbers in range; the error names the one that isn't.
+func Parse(lat, lon string) (Coordinates, error) {
 	latitude, err := parseDegrees(lat, 90)
 	if err != nil {
 		return Coordinates{}, fmt.Errorf("lat %q: %w", lat, err)
@@ -53,4 +55,14 @@ func round2(v float64) float64 {
 		return 0 // never "-0.00"
 	}
 	return r
+}
+
+// DistanceKm is the great-circle distance between a and b.
+func DistanceKm(a, b Coordinates) float64 {
+	const earthRadiusKm = 6371
+	rad := math.Pi / 180
+	dLat := (b.Latitude - a.Latitude) * rad
+	dLon := (b.Longitude - a.Longitude) * rad
+	h := math.Pow(math.Sin(dLat/2), 2) + math.Cos(a.Latitude*rad)*math.Cos(b.Latitude*rad)*math.Pow(math.Sin(dLon/2), 2)
+	return 2 * earthRadiusKm * math.Asin(math.Sqrt(h))
 }

@@ -1,8 +1,8 @@
-package models
+package geo
 
 import "testing"
 
-func TestParseCoordinates(t *testing.T) {
+func TestParse(t *testing.T) {
 	ok := []struct {
 		lat, lon string
 		want     Coordinates
@@ -12,9 +12,9 @@ func TestParseCoordinates(t *testing.T) {
 		{"90", "-180", Coordinates{90, -180}},
 	}
 	for _, c := range ok {
-		got, err := ParseCoordinates(c.lat, c.lon)
+		got, err := Parse(c.lat, c.lon)
 		if err != nil || got != c.want {
-			t.Errorf("ParseCoordinates(%q, %q) = %v, %v; want %v", c.lat, c.lon, got, err, c.want)
+			t.Errorf("Parse(%q, %q) = %v, %v; want %v", c.lat, c.lon, got, err, c.want)
 		}
 	}
 
@@ -23,8 +23,8 @@ func TestParseCoordinates(t *testing.T) {
 		{"Inf", "17"}, {"91", "17"}, {"45", "180.5"}, {"-90.01", "0"},
 	}
 	for _, c := range bad {
-		if got, err := ParseCoordinates(c.lat, c.lon); err == nil {
-			t.Errorf("ParseCoordinates(%q, %q) = %v, want an error", c.lat, c.lon, got)
+		if got, err := Parse(c.lat, c.lon); err == nil {
+			t.Errorf("Parse(%q, %q) = %v, want an error", c.lat, c.lon, got)
 		}
 	}
 }
@@ -42,5 +42,15 @@ func TestRoundedSnapsToAKilometreCell(t *testing.T) {
 	}
 	if k := (Coordinates{-0.001, 0.004}).Key(); k != "0.00,0.00" {
 		t.Errorf("Key = %q, want no negative zero", k)
+	}
+}
+
+func TestDistanceKm(t *testing.T) {
+	zagreb, split := Coordinates{45.81444, 15.97798}, Coordinates{43.50891, 16.43915}
+	if d := DistanceKm(zagreb, split); d < 255 || d > 262 {
+		t.Errorf("Zagreb–Split = %.1f km, want about 259", d)
+	}
+	if d := DistanceKm(zagreb, zagreb); d != 0 {
+		t.Errorf("distance to itself = %v", d)
 	}
 }

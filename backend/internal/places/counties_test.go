@@ -1,4 +1,4 @@
-package models
+package places
 
 import (
 	"fmt"
@@ -21,7 +21,7 @@ func TestCountiesCoverEveryGeoNamesCode(t *testing.T) {
 }
 
 // The coastal names and NUTS codes are pinned by the recorded Meteoalarm feed
-// (testdata/meteoalarm-croatia.json, Task 6).
+// (internal/meteoalarm/testdata/meteoalarm-croatia.json).
 func TestCountiesUseMeteoalarmsAreaNames(t *testing.T) {
 	for code, area := range map[string]string{"03": "Dubrovačko-neretvanska", "08": "Ličko-senjska", "12": "Primorsko-goranska", "13": "Šibensko-kninska", "15": "Splitsko-dalmatinska", "19": "Zadarska"} {
 		if !slices.Contains(Counties[code].Areas, area) {

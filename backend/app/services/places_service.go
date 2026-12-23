@@ -2,28 +2,24 @@ package services
 
 import (
 	"context"
-	_ "embed"
-	"encoding/json"
 	"fmt"
-	"net/http"
-	"net/url"
 	"strings"
 	"time"
 
 	"github.com/go-raptor/raptor/v4"
-	"github.com/h00s/weather/app/models"
+	"github.com/h00s/weather/internal/cache"
+	"github.com/h00s/weather/internal/geo"
+	"github.com/h00s/weather/internal/geocoding"
+	"github.com/h00s/weather/internal/places"
 )
 
-// placesTSV is written by cmd/genplaces from GeoNames (CC BY 4.0).
-//
-//go:embed data/hr-places.tsv
-var placesTSV string
-
 const (
-	geocodingURL      = "https://geocoding-api.open-meteo.com/v1"
 	searchTTL         = 24 * time.Hour // place names don't move
 	maxCachedSearches = 2000
 	searchLimit       = 10
+	// searchCount is asked of the API: the filter drops airfields, stations and
+	// other features, so ask for more than searchLimit.
+	searchCount = 20
 )
 
 // PlacesService names locations after Croatian settlements and finds them by
@@ -34,70 +30,48 @@ type PlacesService struct {
 
 	Upstream *UpstreamService
 
-	places   []models.Place
-	client   *http.Client
-	baseURL  string
-	searches *keyedCache[string, []models.PlaceResponse]
+	settlements []places.Place
+	geocoder    *geocoding.Client
+	searches    *cache.Keyed[string, []geocoding.Result]
 }
 
 func (s *PlacesService) Setup() error {
-	places, err := models.ParsePlaces(strings.NewReader(placesTSV))
+	settlements, err := places.Croatia()
 	if err != nil {
 		return fmt.Errorf("places dataset: %w", err)
 	}
-	s.places = places
-	s.client = &http.Client{Timeout: 10 * time.Second}
-	s.baseURL = strings.TrimSuffix(s.Config.AppString("geocoding_url", geocodingURL), "/")
-	s.searches = newKeyedCache[string, []models.PlaceResponse](searchTTL, maxCachedSearches)
+	s.settlements = settlements
+	s.geocoder = geocoding.New(s.Config.AppString("geocoding_url", geocoding.DefaultURL))
+	s.searches = cache.NewKeyed[string, []geocoding.Result](searchTTL, maxCachedSearches)
 	return nil
 }
 
 // Nearest is the settlement at at; ok is false abroad or out at sea.
-func (s *PlacesService) Nearest(at models.Coordinates) (models.Place, bool) {
-	return models.NearestPlace(s.places, at)
+func (s *PlacesService) Nearest(at geo.Coordinates) (places.Place, bool) {
+	return places.Nearest(s.settlements, at)
 }
 
-// Search finds Croatian settlements by name, the best match first (Open-Meteo
-// matches two letters exactly and three or more fuzzily). When the geocoding
-// API fails it returns the last answer to the same query, or the error when
-// there is none.
-func (s *PlacesService) Search(ctx context.Context, query string) ([]models.PlaceResponse, error) {
-	places, _, err := s.searches.Get(ctx, strings.ToLower(query), func(ctx context.Context) ([]models.PlaceResponse, error) {
-		places, err := s.geocode(ctx, query)
+// Search finds Croatian settlements by name, the best match first. When the
+// geocoding API fails it returns the last answer to the same query, or the
+// error when there is none.
+func (s *PlacesService) Search(ctx context.Context, query string) ([]geocoding.Result, error) {
+	results, _, err := s.searches.Get(ctx, strings.ToLower(query), func(ctx context.Context) ([]geocoding.Result, error) {
+		results, err := s.geocode(ctx, query)
 		if err != nil {
 			s.Log.Warn("Open-Meteo geocoding request failed", "error", err)
 		}
-		return places, err
+		return results, err
 	})
-	return places, err
+	return results, err
 }
 
-func (s *PlacesService) geocode(ctx context.Context, query string) ([]models.PlaceResponse, error) {
+func (s *PlacesService) geocode(ctx context.Context, query string) ([]geocoding.Result, error) {
 	if err := s.Upstream.Take(); err != nil {
 		return nil, err
 	}
-	params := url.Values{
-		"name":        {query},
-		"count":       {"20"}, // the filter drops airfields, stations and other features
-		"language":    {"hr"},
-		"countryCode": {"HR"},
-		"format":      {"json"},
-	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.baseURL+"/search?"+params.Encode(), nil)
+	results, err := s.geocoder.Search(ctx, geocoding.Query{Name: query, Country: "HR", Language: "hr", Count: searchCount})
 	if err != nil {
 		return nil, err
 	}
-	resp, err := s.client.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("geocoding: unexpected status %d", resp.StatusCode)
-	}
-	var g models.GeocodingResponse
-	if err := json.NewDecoder(resp.Body).Decode(&g); err != nil {
-		return nil, fmt.Errorf("geocoding: %w", err)
-	}
-	return models.SearchResults(g, searchLimit), nil
+	return geocoding.Settlements(results, "HR", searchLimit), nil
 }

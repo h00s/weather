@@ -1,8 +1,8 @@
-package models
+package places
 
 // County is one of Croatia's 21 counties (županije). Areas name it as
 // Meteoalarm's warning areas may: the areaDesc DHMZ uses ("Zadarska"), the full
-// name, and its NUTS 2021 code. ActiveWarnings matches any of them.
+// name, and its NUTS 2021 code. meteoalarm.Active matches any of them.
 type County struct {
 	Code  string // GeoNames admin1 code
 	Name  string // e.g. "Bjelovarsko-bilogorska županija"

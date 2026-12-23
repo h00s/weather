@@ -1,12 +1,11 @@
 package controllers
 
 import (
-	"time"
-
 	"github.com/go-raptor/raptor/v4"
 	"github.com/go-raptor/raptor/v4/errs"
 	"github.com/h00s/weather/app/models"
 	"github.com/h00s/weather/app/services"
+	"github.com/h00s/weather/internal/places"
 )
 
 type WarningsController struct {
@@ -24,13 +23,13 @@ func (c *WarningsController) Index(ctx *raptor.Context) error {
 		return err
 	}
 	place, ok := c.Places.Nearest(at)
-	county, known := models.Counties[place.County]
+	county, known := places.Counties[place.County]
 	if !ok || !known {
 		return ctx.Data([]models.WarningResponse{})
 	}
-	alerts, err := c.Warnings.Alerts(ctx.Request().Context())
+	warnings, err := c.Warnings.Active(ctx.Request().Context(), county.Areas)
 	if err != nil {
 		return errs.NewErrorBadGateway("Meteoalarm is unavailable")
 	}
-	return ctx.Data(models.ActiveWarnings(alerts, county.Areas, time.Now()))
+	return ctx.Data(models.NewWarningResponses(warnings))
 }

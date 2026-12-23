@@ -35,9 +35,9 @@ func (c *PlacesController) Index(ctx *raptor.Context) error {
 	if n := utf8.RuneCountInString(q); n < 2 || n > 60 {
 		return errs.NewErrorBadRequest("q: want 2 to 60 characters")
 	}
-	places, err := c.Places.Search(ctx.Request().Context(), q)
+	results, err := c.Places.Search(ctx.Request().Context(), q)
 	if err != nil {
 		return errs.NewErrorBadGateway("Open-Meteo geocoding is unavailable")
 	}
-	return ctx.Data(places)
+	return ctx.Data(models.NewSearchResponses(results))
 }

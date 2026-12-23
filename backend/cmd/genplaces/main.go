@@ -1,4 +1,4 @@
-// Command genplaces writes app/services/data/hr-places.tsv, the settlements
+// Command genplaces writes internal/places/data/hr-places.tsv, the settlements
 // PlacesService names locations after, from GeoNames' Croatia dump (CC BY 4.0).
 //
 //	cd backend && go run ./cmd/genplaces          # downloads HR.zip
@@ -25,7 +25,7 @@ import (
 
 const (
 	dumpURL = "https://download.geonames.org/export/dump/HR.zip"
-	output  = "app/services/data/hr-places.tsv"
+	output  = "internal/places/data/hr-places.tsv"
 )
 
 var skipped = map[string]bool{"PPLX": true, "PPLH": true, "PPLQ": true, "PPLW": true, "PPLCH": true}

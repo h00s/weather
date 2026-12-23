@@ -57,7 +57,7 @@ Query parameters show the page at another time or in other weather:
 
 ### Generated files
 
-- **Places:** `backend/app/services/data/hr-places.tsv` comes from GeoNames. Regenerate it with `cd backend && go run ./cmd/genplaces`.
+- **Places:** `backend/internal/places/data/hr-places.tsv` comes from GeoNames. Regenerate it with `cd backend && go run ./cmd/genplaces`.
 - **Icons:** the PNG icons are rendered from `frontend/static/favicon.svg` and `frontend/icons/maskable.svg` by `frontend/icons/render.sh`, which needs `rsvg-convert`.
 
 ## Check
