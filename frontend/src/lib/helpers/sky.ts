@@ -1,4 +1,4 @@
-import type { Precipitation } from "./weather";
+import type { Precipitation } from "#lib/helpers/weather.ts";
 
 export interface Oklch {
   l: number;

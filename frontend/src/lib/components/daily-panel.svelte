@@ -1,11 +1,11 @@
 <script lang="ts">
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
+  import DayDetails from "#lib/components/day-details.svelte";
+  import WeatherIcon from "#lib/components/weather-icon.svelte";
   import { hoursOfDay, weekRange } from "#lib/helpers/forecast.ts";
   import { dayLabel, formatDegrees, formatPercent, formatShortDate } from "#lib/helpers/format.ts";
   import { weatherInfo } from "#lib/helpers/weather.ts";
   import type { Forecast } from "#lib/types/forecast.ts";
-  import DayDetails from "./day-details.svelte";
-  import WeatherIcon from "./weather-icon.svelte";
 
   type Props = { forecast: Forecast; now: Date };
   let { forecast, now }: Props = $props();
@@ -21,8 +21,8 @@
        one tinted block, so its details clearly belong to it. -->
   <ul class="flex flex-col gap-1">
     {#each forecast.daily as day (day.date)}
-      {@const label = dayLabel(day.date, now, forecast.timezone)}
-      {@const info = weatherInfo(day.weatherCode)}
+      {const label = $derived(dayLabel(day.date, now, forecast.timezone))}
+      {const info = $derived(weatherInfo(day.weatherCode))}
       <li>
         <details class="group rounded-xl open:bg-white/6">
           <summary class="flex cursor-pointer list-none items-center gap-2 rounded-xl px-2 py-2 hover:bg-white/8 sm:gap-3 [&::-webkit-details-marker]:hidden">

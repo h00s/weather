@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { uvBand } from "./uv";
+import { uvBand } from "#lib/helpers/uv.ts";
 
 describe("uvBand", () => {
   it("follows the WHO bands on the rounded index", () => {

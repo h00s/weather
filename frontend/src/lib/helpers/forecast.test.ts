@@ -10,7 +10,7 @@ import {
   usableCache,
   weekRange,
   type CachedForecast,
-} from "./forecast";
+} from "#lib/helpers/forecast.ts";
 
 const hour = (time: string): HourlyForecast => ({
   time,

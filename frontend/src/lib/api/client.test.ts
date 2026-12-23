@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { api, ApiError, isAbortError } from "./client";
+import { api, ApiError, isAbortError } from "#lib/api/client.ts";
 
 const respond = (status: number, body?: unknown) =>
   vi.fn<typeof globalThis.fetch>(

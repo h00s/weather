@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaPath, extent, linePath, scale } from "./sparkline";
+import { areaPath, extent, linePath, scale } from "#lib/helpers/sparkline.ts";
 
 describe("extent", () => {
   it("ignores nulls", () => {

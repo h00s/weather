@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LocationPicker from "./location-picker.svelte";
+  import LocationPicker from "#lib/components/location-picker.svelte";
 </script>
 
 <main class="mx-auto flex min-h-dvh w-full max-w-xl flex-col justify-center gap-8 px-4 py-10">

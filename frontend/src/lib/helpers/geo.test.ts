@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cellKey, roundCoordinates } from "./geo";
+import { cellKey, roundCoordinates } from "#lib/helpers/geo.ts";
 
 describe("roundCoordinates", () => {
   it("rounds to the ~1 km cell, never to -0", () => {

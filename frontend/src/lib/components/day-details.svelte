@@ -9,12 +9,12 @@
     formatSpeed,
     minutesOfDay,
   } from "#lib/helpers/format.ts";
+  import ScrollStrip from "#lib/components/scroll-strip.svelte";
+  import WeatherIcon from "#lib/components/weather-icon.svelte";
   import { uvBand } from "#lib/helpers/uv.ts";
   import { weatherInfo } from "#lib/helpers/weather.ts";
   import { compassName } from "#lib/helpers/wind.ts";
   import type { DailyForecast, HourlyForecast } from "#lib/types/forecast.ts";
-  import ScrollStrip from "./scroll-strip.svelte";
-  import WeatherIcon from "./weather-icon.svelte";
 
   type Props = { day: DailyForecast; hours: HourlyForecast[]; timeZone: string };
   let { day, hours, timeZone }: Props = $props();

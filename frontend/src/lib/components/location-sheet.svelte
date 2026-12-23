@@ -1,6 +1,6 @@
 <script lang="ts">
   import X from "@lucide/svelte/icons/x";
-  import LocationPicker from "./location-picker.svelte";
+  import LocationPicker from "#lib/components/location-picker.svelte";
 
   type Props = { open: boolean };
   let { open = $bindable() }: Props = $props();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { activePollen, aqiLabels, pollenNames } from "#lib/helpers/air.ts";
 import type { AirQuality, PollenLevel, PollenType } from "#lib/types/airquality.ts";
-import { activePollen, aqiLabels, pollenNames } from "./air";
 
 const aq = (pollen: [PollenType, PollenLevel][]): AirQuality => ({
   aqi: { value: 30, level: "fair" },

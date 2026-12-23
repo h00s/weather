@@ -1,9 +1,9 @@
 <script lang="ts">
+  import HourlyChart, { type SunEvent } from "#lib/components/hourly-chart.svelte";
+  import ScrollStrip from "#lib/components/scroll-strip.svelte";
   import { formatDegrees, formatHour, formatPercent } from "#lib/helpers/format.ts";
   import { weatherInfo } from "#lib/helpers/weather.ts";
   import type { DailyForecast, HourlyForecast } from "#lib/types/forecast.ts";
-  import HourlyChart, { type SunEvent } from "./hourly-chart.svelte";
-  import ScrollStrip from "./scroll-strip.svelte";
 
   type Props = { hours: HourlyForecast[]; days: DailyForecast[]; timeZone: string };
   let { hours, days, timeZone }: Props = $props();

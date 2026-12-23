@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stripAnimation } from "./svg";
+import { stripAnimation } from "#lib/helpers/svg.ts";
 
 describe("stripAnimation", () => {
   it("removes SMIL elements, self-closing or not, and keeps the drawing", () => {

@@ -1,5 +1,5 @@
+import { cellKey } from "#lib/helpers/geo.ts";
 import type { SavedLocation } from "#lib/types/location.ts";
-import { cellKey } from "./geo";
 
 export const MAX_RECENT = 5;
 

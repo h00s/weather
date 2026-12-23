@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePreview, previewOffset } from "./preview";
+import { parsePreview, previewOffset } from "#lib/helpers/preview.ts";
 
 describe("parsePreview", () => {
   it("reads a time, a WMO code and a cloud cover", () => {

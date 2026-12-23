@@ -1,9 +1,9 @@
 <script lang="ts">
   import Umbrella from "@lucide/svelte/icons/umbrella";
+  import WeatherIcon from "#lib/components/weather-icon.svelte";
   import { formatDegrees } from "#lib/helpers/format.ts";
   import type { WeatherInfo } from "#lib/helpers/weather.ts";
   import type { DailyForecast, Forecast } from "#lib/types/forecast.ts";
-  import WeatherIcon from "./weather-icon.svelte";
 
   type Props = { forecast: Forecast; today: DailyForecast | undefined; info: WeatherInfo; hint: string };
   let { forecast, today, info, hint }: Props = $props();

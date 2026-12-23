@@ -9,10 +9,10 @@
     formatPressure,
     formatSpeed,
   } from "#lib/helpers/format.ts";
+  import DetailTile from "#lib/components/detail-tile.svelte";
   import { uvBand } from "#lib/helpers/uv.ts";
   import { compassName, windArrowDegrees, windStrength } from "#lib/helpers/wind.ts";
   import type { DailyForecast, Forecast } from "#lib/types/forecast.ts";
-  import DetailTile from "./detail-tile.svelte";
 
   type Props = { forecast: Forecast; today: DailyForecast | undefined };
   let { forecast, today }: Props = $props();

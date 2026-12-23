@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { warningKey, warningWhen } from "#lib/helpers/alerts.ts";
 import type { Warning } from "#lib/types/warning.ts";
-import { warningKey, warningWhen } from "./alerts";
 
 describe("warningWhen", () => {
   const tz = "Europe/Zagreb";

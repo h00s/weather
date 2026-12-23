@@ -1,5 +1,5 @@
 import type { ReadonlyURLSearchParams } from "$app/state";
-import { minutesOfDay } from "./format";
+import { minutesOfDay } from "#lib/helpers/format.ts";
 
 /** Design preview: `?at=19:40&code=61&cloud=90` shows the page at another time of day and in other
  *  weather, without waiting for it. */

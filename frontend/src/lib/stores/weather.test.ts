@@ -15,7 +15,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 /** A fresh store per test: it is a module singleton. */
 async function store() {
   vi.resetModules();
-  return (await import("./weather.svelte")).weatherStore;
+  return (await import("#lib/stores/weather.svelte.ts")).weatherStore;
 }
 
 beforeEach(() => {

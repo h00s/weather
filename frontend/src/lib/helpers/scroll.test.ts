@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fadeMask, scrollEdges, scrollStep } from "./scroll";
+import { fadeMask, scrollEdges, scrollStep } from "#lib/helpers/scroll.ts";
 
 describe("scrollEdges", () => {
   it("says on which sides there is more to scroll to", () => {

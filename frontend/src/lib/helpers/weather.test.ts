@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { rainHint, weatherInfo } from "#lib/helpers/weather.ts";
 import type { HourlyForecast } from "#lib/types/forecast.ts";
-import { rainHint, weatherInfo } from "./weather";
 
 const tz = "Europe/Zagreb";
 

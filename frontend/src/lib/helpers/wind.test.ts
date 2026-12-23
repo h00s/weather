@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compassName, compassPoint, windArrowDegrees, windStrength } from "./wind";
+import { compassName, compassPoint, windArrowDegrees, windStrength } from "#lib/helpers/wind.ts";
 
 describe("compass", () => {
   it("names where the wind blows from, on 8 Croatian points", () => {

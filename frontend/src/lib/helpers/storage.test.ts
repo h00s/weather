@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { load, save } from "./storage";
+import { load, save } from "#lib/helpers/storage.ts";
 
 const isNumber = (v: unknown): v is number => typeof v === "number";
 

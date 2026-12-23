@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrastWithWhite, oklchCss, oklchToHex, skyAt } from "./sky";
+import { contrastWithWhite, oklchCss, oklchToHex, skyAt } from "#lib/helpers/sky.ts";
 
 const at = (hhmm: string) => new Date(`2026-09-29T${hhmm}:00+02:00`);
 const sunrise = at("06:46");

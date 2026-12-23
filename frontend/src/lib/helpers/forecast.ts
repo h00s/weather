@@ -1,5 +1,5 @@
+import { isoDateOf } from "#lib/helpers/format.ts";
 import type { DailyForecast, Forecast, HourlyForecast } from "#lib/types/forecast.ts";
-import { isoDateOf } from "./format";
 
 /** Bumped whenever Forecast changes shape, so an older cached copy is ignored. */
 export const CACHE_VERSION = 1;

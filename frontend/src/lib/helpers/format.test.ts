@@ -14,7 +14,7 @@ import {
   formatSpeed,
   isoDateOf,
   minutesOfDay,
-} from "./format";
+} from "#lib/helpers/format.ts";
 
 const tz = "Europe/Zagreb";
 const d = new Date("2026-09-29T07:05:00+02:00");
